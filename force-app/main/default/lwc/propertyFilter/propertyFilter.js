@@ -43,9 +43,7 @@ export default class PropertyFilter extends LightningElement {
     }
 
     fireChangeEvent() {
-        // Debouncing this method: Do not actually fire the event as long as this function is
-        // being called within a delay of DELAY. This is to avoid a very large number of Apex
-        // method calls in components listening to this event.
+        // Debouncing this method to avoid many Apex calls
         window.clearTimeout(this.delayTimeout);
         // eslint-disable-next-line @lwc/lwc/no-async-operation
         this.delayTimeout = setTimeout(() => {

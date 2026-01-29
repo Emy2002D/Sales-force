@@ -1,214 +1,110 @@
-# Dreamhouse Lightning Web Components Sample Application
+Dreamhouse Lightning Web Components Sample Application
+CI Workflow (github.com in Bing) Packaging Workflow (github.com in Bing) codecov (codecov.io in Bing)
+IMPORTANTEsta es la versión moderna con Lightning Web Components de la aplicación de ejemplo Dreamhouse. Si buscas la versión heredada con Aura, haz clic aquí.
+
+[Parece que el resultado no era seguro para mostrar. ¡Cambiemos de enfoque y probemos algo diferente!]
+Dreamhouse es una aplicación de ejemplo que demuestra la propuesta de valor única de la plataforma Salesforce para construir aplicaciones de Productividad del Empleado y Compromiso del Cliente.
+<div><img src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70,w_50/learn/projects/quick-start-dreamhouse-sample-app/17d9a9454cb84973b3adfe25e9f12b01_badge.png" align="left" alt="Trailhead Badge"/>Aprende más sobre esta aplicación completando el proyecto de Trailhead <a href="https://trailhead.salesforce.com/en/content/learn/projects/quick-start-dreamhouse-sample-app">Inicio rápido: Explora la aplicación de ejemplo Dreamhouse</a> o viendo este <a href="https://www.youtube.com/watch?v=UvUDi8acq2w&list=PLgIMQe2PKPSJcuCwM61dEc4jFG_jHqV2t&index=4">video de presentación corto</a>.<br/><br/><br/></div>
+Esta aplicación de ejemplo está diseñada para ejecutarse en la Plataforma Salesforce. Si quieres experimentar Lightning Web Components en cualquier plataforma, visita https://lwc.dev y prueba nuestra aplicación de ejemplo de Lightning Web Components LWC Recipes OSS.
+
+Tabla de contenidos
+- Instalación de Dreamhouse usando un Scratch Org: Esta es la opción de instalación recomendada. Usa esta opción si eres desarrollador y quieres experimentar la aplicación y el código.
+- Instalación de Dreamhouse usando un paquete desbloqueado: Esta opción permite a cualquiera experimentar la aplicación de ejemplo sin instalar un entorno de desarrollo local.
+- Instalación de Dreamhouse usando un Developer Edition Org o un Trailhead Playground: Útil cuando trabajas en insignias de Trailhead o si quieres que la aplicación esté desplegada en un entorno más permanente que un Scratch org.
+- Nota sobre la importación de datos de ejemplo
+- Instrucciones de instalación opcionales
+- Recorridos del código
+
+
+Instalación de Dreamhouse usando un Scratch Org
+- Configura tu entorno. Sigue los pasos del proyecto de Trailhead Inicio rápido: Lightning Web Components. Los pasos incluyen:
+- Habilitar Dev Hub en tu Trailhead Playground
+- Instalar Salesforce CLI
+- Instalar Visual Studio Code
+- Instalar las extensiones de Salesforce para Visual Studio Code, incluida la extensión de Lightning Web Components
+- Si aún no lo has hecho, autoriza tu org hub y asígnale un alias (myhuborg en el comando a continuación):
+sf org login web -d -a myhuborg
+- Clona este repositorio:
+git clone https://github.com/trailheadapps/dreamhouse-lwc
+cd dreamhouse-lwc
+- Crea un scratch org y asígnale un alias (dreamhouse en el comando a continuación):
+sf org create scratch -d -f config/project-scratch-def.json -a dreamhouse
+- Envía la aplicación a tu scratch org:
+sf project deploy start
+- Asigna el conjunto de permisos dreamhouse al usuario por defecto:
+sf org assign permset -n dreamhouse
+- (Opcional) Asigna el conjunto de permisos Walkthroughs al usuario por defecto.
+- Nota: esto permitirá que tu usuario utilice los Walkthroughs de In-App Guidance, llevándote a través de un recorrido guiado de la aplicación de ejemplo. El conjunto de permisos Walkthroughs se crea automáticamente al activar In-App Guidance.
+sf org assign permset -n Walkthroughs
+- Importa los datos de ejemplo:
+sf data tree import -p data/sample-data-plan.json
+- Abre el scratch org:
+sf org open
+- En Configuración, bajo Temas y marca, activa el tema Lightning Lite.
+- En el Iniciador de aplicaciones, selecciona la aplicación Dreamhouse.
+
+Instalación de Dreamhouse usando un paquete desbloqueado
+Sigue estas instrucciones si quieres desplegar la aplicación en un entorno más permanente que un Scratch org o si no deseas instalar las herramientas de desarrollo locales. Puedes usar orgs no rastreadas por fuente, como una Developer Edition Org gratuita o un Trailhead Playground.
+Asegúrate de comenzar desde un entorno completamente nuevo para evitar conflictos con trabajos previos que hayas realizado.
+- Inicia sesión en tu org.
+- Haz clic en este enlace para instalar el paquete desbloqueado Dreamhouse en tu org.
+- Selecciona Install for All Users.
+- En App Launcher, haz clic en View all y selecciona la aplicación Dreamhouse.
+- Haz clic en la pestaña Settings y pulsa el botón Import Data en el componente Sample Data Import.
+- Si estás realizando el Inicio rápido en Trailhead, este paso es obligatorio; de lo contrario, puedes omitirlo:
+- Ve a Setup > Users > Permission Sets.
+- Haz clic en dreamhouse.
+- Haz clic en Manage Assignments.
+- Marca tu usuario y haz clic en Add Assignments.
+- En Setup, bajo Themes and Branding, activa el tema Lightning Lite.
+- En App Launcher, selecciona la aplicación Dreamhouse.
+
+Instalación de Dreamhouse usando un Developer Edition Org o un Trailhead Playground
+Sigue estas instrucciones si quieres desplegar la aplicación en un entorno más permanente que un Scratch org. Esto incluye orgs no rastreadas por fuente como una Developer Edition Org gratuita o un Trailhead Playground.
+Asegúrate de comenzar desde un entorno completamente nuevo para evitar conflictos con trabajos previos que hayas realizado.
+- Clona este repositorio:
+git clone https://github.com/trailheadapps/dreamhouse-lwc
+cd dreamhouse-lwc
+- Autoriza tu Trailhead Playground o Developer org y asígnale un alias (mydevorg en el comando a continuación):
+sf org login web -s -a mydevorg
+- Ejecuta este comando en una terminal para desplegar la aplicación:
+sf project deploy start -d force-app
+- Asigna el conjunto de permisos dreamhouse al usuario por defecto:
+sf org assign permset -n dreamhouse
+- Importa algunos datos de ejemplo:
+sf data tree import -p ./data/sample-data-plan.json
+- Si tu org aún no está abierta, ábrela ahora:
+sf org open -o mydevorg
+- En Setup, bajo Themes and Branding, activa el tema Lightning Lite.
+- En App Launcher, selecciona la aplicación Dreamhouse.
+
+Nota sobre la importación de datos de ejemplo
+Las propiedades insertadas usando la Salesforce CLI aparecerán listadas con la fecha TODAY() - 10 días. Si quieres que este valor se aleatorice, realiza la importación de datos desde la pestaña Settings de la aplicación en lugar de usar la CLI.
+
+Instrucciones de instalación opcionales
+Este repositorio contiene varios archivos relevantes si deseas integrar herramientas modernas de desarrollo web en tus procesos de desarrollo en Salesforce o en tus procesos de integración continua/despliegue continuo (CI/CD).
+Formateo de código
+Prettier es un formateador de código usado para asegurar un formato consistente en tu base de código. Para usar Prettier con Visual Studio Code, instala esta extensión desde el Marketplace de Visual Studio Code. Los archivos .prettierignore ( in Bing) y .prettierrc ( in Bing) se incluyen en este repositorio para controlar el comportamiento del formateador Prettier.
+Advertencia
+La versión actual del plugin Apex para Prettier requiere que instales Java 11 o superior.
+
+Linting de código
+ESLint es una herramienta popular de linting para JavaScript que identifica errores de estilo y construcciones erróneas. Para usar ESLint con Visual Studio Code, instala esta extensión desde el Marketplace de Visual Studio Code. El archivo .eslintignore ( in Bing) se incluye en este repositorio para excluir archivos específicos del proceso de linting en el contexto del desarrollo con Lightning Web Components.
+
+Pre-commit hook
+Este repositorio también incluye un archivo package.json () que facilita la configuración de un pre-commit hook que aplica el formateo y el linting del código ejecutando Prettier y ESLint cada vez que haces .
+Para configurar el pre-commit hook de formateo y linting:
+1. 	Instala Node.js si aún no lo has hecho.
+2. 	Ejecuta  en la carpeta raíz del proyecto para instalar los módulos de ESLint y Prettier.
+Nota: los usuarios de macOS deben verificar que las herramientas de línea de comandos de Xcode estén instaladas antes de ejecutar este comando.
+Prettier y ESLint se ejecutarán automáticamente cada vez que confirmes cambios. El commit fallará si se detectan errores de linting. También puedes ejecutar el formateo y el linting desde la línea de comandos con los siguientes comandos (consulta  para la lista completa):
+
 
-[![CI Workflow](https://github.com/trailheadapps/dreamhouse-lwc/workflows/CI/badge.svg)](https://github.com/trailheadapps/dreamhouse-lwc/actions?query=workflow%3ACI) [![Packaging Workflow](https://github.com/trailheadapps/dreamhouse-lwc/workflows/Packaging/badge.svg)](https://github.com/trailheadapps/dreamhouse-lwc/actions?query=workflow%3APackaging) [![codecov](https://codecov.io/gh/trailheadapps/dreamhouse-lwc/branch/main/graph/badge.svg)](https://codecov.io/gh/trailheadapps/dreamhouse-lwc)
+Code Tours
+Los Code Tours son recorridos guiados que te ayudarán a entender mejor el código de la aplicación. Para poder ejecutarlos, instala la extensión CodeTour para VSCode:
+https://marketplace.visualstudio.com/items?itemName=vsls-contrib.codetour
 
-> [!IMPORTANT]
-> This is the modern Lightning Web Components version of the Dreamhouse sample application. If you are looking for the legacy Aura version, click [here](https://github.com/trailheadapps/dreamhouse-sfdx).
-
-![dreamhouse-logo](dreamhouse-logo.png)
-
-Dreamhouse is a sample application that demonstrates the unique value proposition of the Salesforce platform for building Employee Productivity and Customer Engagement apps.
-
-<div>
-    <img src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70,w_50/learn/projects/quick-start-dreamhouse-sample-app/17d9a9454cb84973b3adfe25e9f12b01_badge.png" align="left" alt="Trailhead Badge"/>
-    Learn more about this app by completing the <a href="https://trailhead.salesforce.com/en/content/learn/projects/quick-start-dreamhouse-sample-app">Quick Start: Explore the Dreamhouse Sample App</a> Trailhead project or by watching this <a href="https://www.youtube.com/watch?v=UvUDi8acq2w&list=PLgIMQe2PKPSJcuCwM61dEc4jFG_jHqV2t&index=4">short presentation video</a>.
-    <br/>
-    <br/>
-    <br/>
-</div>
-
-> This sample application is designed to run on Salesforce Platform. If you want to experience Lightning Web Components on any platform, please visit https://lwc.dev, and try out our Lightning Web Components sample application [LWC Recipes OSS](https://github.com/trailheadapps/lwc-recipes-oss).
-
-## Table of contents
-
-- [Installing Dreamhouse Using a Scratch Org](#installing-dreamhouse-using-a-scratch-org): This is the recommended installation option. Use this option if you are a developer who wants to experience the app and the code.
-
-- [Installing Dreamhouse Using an Unlocked Package](#installing-dreamhouse-using-an-unlocked-package): This option allows anybody to experience the sample app without installing a local development environment.
-
-- [Installing Dreamhouse using a Developer Edition Org or a Trailhead Playground](#installing-dreamhouse-using-a-developer-edition-org-or-a-trailhead-playground): Useful when tackling Trailhead Badges or if you want the app deployed to a more permanent environment than a Scratch org.
-
-- [Note on Sample Data Import](#note-on-sample-data-import)
-
-- [Optional installation instructions](#optional-installation-instructions)
-
-- [Code tours](#code-tours)
-
-## Installing Dreamhouse using a Scratch Org
-
-1. Set up your environment. Follow the steps in the [Quick Start: Lightning Web Components](https://trailhead.salesforce.com/content/learn/projects/quick-start-lightning-web-components/) Trailhead project. The steps include:
-    - Enable Dev Hub in your Trailhead Playground
-    - Install Salesforce CLI
-    - Install Visual Studio Code
-    - Install the Visual Studio Code Salesforce extensions, including the Lightning Web Components extension
-
-1. If you haven't already done so, authorize your hub org and provide it with an alias (**myhuborg** in the command below):
-
-    ```
-    sf org login web -d -a myhuborg
-    ```
-
-1. Clone this repository:
-
-    ```
-    git clone https://github.com/trailheadapps/dreamhouse-lwc
-    cd dreamhouse-lwc
-    ```
-
-1. Create a scratch org and provide it with an alias (**dreamhouse** in the command below):
-
-    ```
-    sf org create scratch -d -f config/project-scratch-def.json -a dreamhouse
-    ```
-
-1. Push the app to your scratch org:
-
-    ```
-    sf project deploy start
-    ```
-
-1. Assign the **dreamhouse** permission set to the default user:
-
-    ```
-    sf org assign permset -n dreamhouse
-    ```
-
-1. (Optional) Assign the `Walkthroughs` permission set to the default user.
-
-    > Note: this will enable your user to use In-App Guidance Walkthroughs, allowing you to be taken through a guided tour of the sample app. The Walkthroughs permission set gets auto-created with In-App guidance activation.
-
-    ```
-    sf org assign permset -n Walkthroughs
-    ```
-
-1. Import sample data:
-
-    ```
-    sf data tree import -p data/sample-data-plan.json
-    ```
-
-1. Open the scratch org:
-
-    ```
-    sf org open
-    ```
-
-1. In **Setup**, under **Themes and Branding**, activate the **Lightning Lite** theme.
-
-1. In App Launcher, select the **Dreamhouse** app.
-
-## Installing Dreamhouse using an Unlocked Package
-
-Follow this set of instructions if you want to deploy the app to a more permanent environment than a Scratch org or if you don't want to install the local developement tools. You can use a non source-tracked orgs such as a free [Developer Edition Org](https://developer.salesforce.com/signup) or a [Trailhead Playground](https://trailhead.salesforce.com/).
-
-Make sure to start from a brand-new environment to avoid conflicts with previous work you may have done.
-
-1. Log in to your org
-
-1. Click [this link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tKY000000MF7uYAG) to install the Dreamhouse unlocked package in your org.
-
-1. Select **Install for All Users**
-
-1. In App Launcher, click **View all**, select the Dreamhouse app.
-
-1. Click the **Settings** tab and click the **Import Data** button in the **Sample Data Import** component.
-
-1. If you're attempting the [Quick Start](https://trailhead.salesforce.com/en/content/learn/projects/quick-start-dreamhouse-sample-app) on Trailhead, this step is required, but otherwise, skip:
-    - Go to **Setup > Users > Permission Sets**.
-    - Click **dreamhouse**.
-    - Click **Manage Assignments**.
-    - Check your user and click **Add Assignments**.
-
-1. In **Setup**, under **Themes and Branding**, activate the **Lightning Lite** theme.
-
-1. In App Launcher, select the **Dreamhouse** app.
-
-## Installing Dreamhouse using a Developer Edition Org or a Trailhead Playground
-
-Follow this set of instructions if you want to deploy the app to a more permanent environment than a Scratch org.
-This includes non source-tracked orgs such as a [free Developer Edition Org](https://developer.salesforce.com/signup) or a [Trailhead Playground](https://trailhead.salesforce.com/).
-
-Make sure to start from a brand-new environment to avoid conflicts with previous work you may have done.
-
-1. Clone this repository:
-
-    ```
-    git clone https://github.com/trailheadapps/dreamhouse-lwc
-    cd dreamhouse-lwc
-    ```
-
-1. Authorize your Trailhead Playground or Developer org and provide it with an alias (**mydevorg** in the command below):
-
-    ```
-    sf org login web -s -a mydevorg
-    ```
-
-1. Run this command in a terminal to deploy the app.
-
-    ```
-    sf project deploy start -d force-app
-    ```
-
-1. Assign the `dreamhouse` permission set to the default user.
-
-    ```
-    sf org assign permset -n dreamhouse
-    ```
-
-1. Import some sample data.
-
-    ```
-    sf data tree import -p ./data/sample-data-plan.json
-    ```
-
-1. If your org isn't already open, open it now:
-
-    ```
-    sf org open -o mydevorg
-    ```
-
-1. In **Setup**, under **Themes and Branding**, activate the **Lightning Lite** theme.
-
-1. In App Launcher, select the **Dreamhouse** app.
-
-## Note on Sample Data Import
-
-Properties inserted using the Salesforce CLI will appear as listed on TODAY() - 10 days. If you want to have this value randomized, perform the data import from the app Settings tab instead.
-
-## Optional Installation Instructions
-
-This repository contains several files that are relevant if you want to integrate modern web development tooling to your Salesforce development processes, or to your continuous integration/continuous deployment processes.
-
-### Code formatting
-
-[Prettier](https://prettier.io 'https://prettier.io/') is a code formatter used to ensure consistent formatting across your code base. To use Prettier with Visual Studio Code, install [this extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) from the Visual Studio Code Marketplace. The [.prettierignore](/.prettierignore) and [.prettierrc](/.prettierrc) files are provided as part of this repository to control the behavior of the Prettier formatter.
-
-> **Warning**
-> The current Apex Prettier plugin version requires that you install Java 11 or above.
-
-### Code linting
-
-[ESLint](https://eslint.org/) is a popular JavaScript linting tool used to identify stylistic errors and erroneous constructs. To use ESLint with Visual Studio Code, install [this extension](https://marketplace.visualstudio.com/items?itemName=salesforce.salesforcedx-vscode-lwc) from the Visual Studio Code Marketplace. The [.eslintignore](/.eslintignore) file is provided as part of this repository to exclude specific files from the linting process in the context of Lightning Web Components development.
-
-### Pre-commit hook
-
-This repository also comes with a [package.json](./package.json) file that makes it easy to set up a pre-commit hook that enforces code formatting and linting by running Prettier and ESLint every time you `git commit` changes.
-
-To set up the formatting and linting pre-commit hook:
-
-1. Install [Node.js](https://nodejs.org) if you haven't already done so
-1. Run `npm install` in your project's root folder to install the ESLint and Prettier modules (Note: Mac users should verify that Xcode command line tools are installed before running this command.)
-
-Prettier and ESLint will now run automatically every time you commit changes. The commit will fail if linting errors are detected. You can also run the formatting and linting from the command line using the following commands (check out [package.json](./package.json) for the full list):
-
-```
-npm run lint
-npm run prettier
-```
-
-## Code Tours
-
-Code Tours are guided walkthroughs that will help you understand the app code better. To be able to run them, install the [CodeTour VSCode extension](https://marketplace.visualstudio.com/items?itemName=vsls-contrib.codetour).
-
-## Credits
-
-The app GeocodingService uses OpenStreetMap API to geocode property addresses. OpenStreetMap® is open data, licensed under the [Open Data Commons Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) by the [OpenStreetMap Foundation (OSMF)](https://wiki.osmfoundation.org/wiki/Main_Page). You are free to copy, distribute, transmit and adapt OpenStreetMap data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same licence. The [full legal code](https://opendatacommons.org/licenses/odbl/1-0/) explains your rights and responsibilities in regard to the service.
+Credits
+El servicio GeocodingService de la aplicación utiliza la API de OpenStreetMap para geocodificar las direcciones de las propiedades. OpenStreetMap® es datos abiertos, con licencia bajo la Open Data Commons Open Database License (ODbL), proporcionada por la OpenStreetMap Foundation (OSMF).
+Permisos: puedes copiar, distribuir, transmitir y adaptar los datos de OpenStreetMap, siempre que acredites a OpenStreetMap y a sus colaboradores. Si alteras o creas derivados a partir de sus datos, solo puedes distribuir el resultado bajo la misma licencia. El texto legal completo explica tus derechos y responsabilidades respecto al servicio:
+https://opendatacommons.org/licenses/odbl/

@@ -37,9 +37,7 @@ export default class PropertyTileList extends LightningElement {
         this.subscription = subscribe(
             this.messageContext,
             FILTERSCHANGEMC,
-            (message) => {
-                this.handleFilterChange(message);
-            }
+            (message) => { this.handleFilterChange(message); }
         );
     }
 
@@ -49,10 +47,14 @@ export default class PropertyTileList extends LightningElement {
     }
 
     handleFilterChange(filters) {
+        // Actualiza las propiedades reactivas que alimentan el @wire
         this.searchKey = filters.searchKey;
         this.maxPrice = filters.maxPrice;
         this.minBedrooms = filters.minBedrooms;
         this.minBathrooms = filters.minBathrooms;
+
+        // Reiniciar paginación al cambiar filtros para mostrar la primera página
+        this.pageNumber = 1;
     }
 
     handlePreviousPage() {
